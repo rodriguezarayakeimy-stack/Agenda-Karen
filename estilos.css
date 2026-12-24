@@ -1,0 +1,181 @@
+:root {
+  --tinta: #14294a;
+  --azul: #2468ad;
+  --borde: #7fa9dc;
+  --celeste: #bcd7f8;
+  --claro: #e6f0fd;
+  --gris: #5a6b85;
+}
+
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+
+body {
+  min-height: 100vh;
+  color: var(--tinta);
+  font-family: "Itim", "Comic Sans MS", "Chalkboard SE", cursive;
+  font-size: 17px;
+  /* Imagen de fondo: se repite para llenar cualquier pantalla */
+  background: #fefdec url("fondo.png") repeat center top / 520px auto;
+}
+
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--azul); outline-offset: 2px; }
+
+
+/* ---------- Teléfono ---------- */
+.agenda {
+  max-width: 620px;
+  margin: 0 auto;
+  padding: max(14px, env(safe-area-inset-top)) 14px max(14px, env(safe-area-inset-bottom));
+  display: grid;
+  gap: 14px;
+}
+
+.portada { position: relative; text-align: center; }
+.titulo {
+  background: rgba(255, 255, 255, .9);
+  border-radius: 22px;
+  padding: 6px 12px 10px;
+}
+h1 { font-size: 2.5rem; font-weight: 400; line-height: 1.1; }
+
+
+.calendario, .panel, .aviso {
+  background: #fff;
+  border: 2px solid var(--borde);
+  border-radius: 18px;
+}
+.calendario { padding: 10px; }
+.mes { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.mes h2 { font-size: 1.5rem; font-weight: 400; }
+.flecha {
+  width: 44px; height: 44px;
+  border: 2px solid var(--borde); border-radius: 50%;
+  background: var(--celeste);
+  font-size: 1.8rem; line-height: 1;
+}
+.semana, .dias { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.semana { background: var(--celeste); border-radius: 10px; padding: 6px 0; text-align: center; margin-bottom: 4px; }
+.dia {
+  position: relative;
+  min-height: 46px;
+  border: 1px solid #dbe7f7; border-radius: 9px;
+  background: #fbfdff;
+  font-size: 1.1rem;
+  padding: 0 0 8px;
+}
+button.dia:hover { background: var(--claro); }
+.dia.hoy { background: var(--azul); border-color: var(--azul); color: #fff; }
+.dia.elegido { box-shadow: 0 0 0 3px var(--tinta); }
+.puntos { position: absolute; left: 0; right: 0; bottom: 5px; display: flex; justify-content: center; gap: 3px; }
+.puntos i { width: 7px; height: 7px; border-radius: 50%; border: 1px solid #fff; }
+.puntos .pendiente { background: #e58a4e; }
+.puntos .nota { background: #35a39a; }
+.puntos .recordatorio { background: #d9577a; }
+.pie-calendario { display: flex; gap: 14px; align-items: center; padding: 8px 4px 0; color: var(--gris); }
+.pie-calendario span { flex: 1; }
+.enlace { border: 0; background: none; color: var(--azul); text-decoration: underline; padding: 6px; }
+
+.paneles { display: grid; gap: 12px; align-content: start; }
+.panel { overflow: hidden; }
+.panel h2 {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--celeste);
+  padding: 8px 12px;
+  font-size: 1.2rem; font-weight: 400;
+}
+.ico-panel { width: 26px; height: 26px; }
+.rapido { display: flex; gap: 8px; padding: 8px 10px; }
+.rapido input { flex: 1; min-width: 0; border: 0; border-bottom: 2px solid var(--celeste); background: none; padding: 6px 2px; }
+.rapido input::placeholder { color: var(--gris); opacity: 1; }
+.mas {
+  flex: none; width: 40px; height: 40px;
+  border: 0; border-radius: 50%;
+  background: var(--tinta); color: #fff;
+  font-size: 1.6rem; line-height: 1;
+}
+.panel ul { list-style: none; padding: 0 10px; max-height: 260px; overflow-y: auto; }
+.panel li { display: flex; align-items: flex-start; gap: 10px; padding: 8px 0; border-top: 1px solid #dbe7f7; }
+.panel li input { flex: none; width: 24px; height: 24px; margin-top: 2px; accent-color: var(--azul); }
+.item { flex: 1; min-width: 0; border: 0; background: none; text-align: left; padding: 0; overflow-wrap: anywhere; }
+.item small { display: block; color: var(--gris); font-size: .88rem; }
+.item .vencido { color: #b3261e; }
+.hecho .item b { text-decoration: line-through; opacity: .6; }
+.item b { font-weight: 400; }
+
+.aviso { display: flex; align-items: center; gap: 10px; padding: 10px 12px; }
+.aviso span { flex: 1; }
+
+.boton {
+  border: 2px solid var(--azul); border-radius: 12px;
+  background: var(--azul); color: #fff;
+  padding: 8px 14px; min-height: 44px;
+}
+.boton.claro { background: #fff; color: var(--azul); }
+.boton.peligro { background: #fff; color: #b3261e; border-color: #b3261e; }
+
+
+/* ---------- Ventana ---------- */
+dialog {
+  width: min(460px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  margin: auto;
+  border: 2px solid var(--borde); border-radius: 20px;
+  padding: 18px;
+  color: var(--tinta);
+}
+dialog::backdrop { background: rgba(20, 41, 74, .45); }
+#formulario { display: grid; gap: 12px; }
+#formulario h2 { font-weight: 400; }
+#formulario label { display: grid; gap: 4px; min-width: 0; }
+#formulario input, #formulario select, #formulario textarea {
+  width: 100%; min-width: 0; min-height: 44px;
+  border: 2px solid var(--celeste); border-radius: 10px;
+  background: #fff; padding: 8px 10px;
+}
+.fila { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.acciones { display: flex; flex-wrap: wrap; gap: 8px; }
+.espacio { flex: 1; }
+
+.mensajes { position: fixed; z-index: 5; left: 12px; right: 12px; top: max(12px, env(safe-area-inset-top)); display: grid; gap: 8px; justify-items: center; pointer-events: none; }
+.mensaje { background: var(--tinta); color: #fff; border-radius: 14px; padding: 12px 18px; max-width: 420px; box-shadow: 0 6px 20px rgba(20, 41, 74, .3); }
+
+/* ---------- Computadora ---------- */
+@media (min-width: 960px) {
+  body { background-size: 735px auto; }
+  .agenda {
+    max-width: 1320px;
+    min-height: 100vh;
+    padding: 20px 28px;
+    grid-template-columns: minmax(0, 1fr) 380px;
+    grid-template-rows: auto 1fr;
+    gap: 16px 22px;
+  }
+  .portada {
+    grid-column: 1 / -1;
+    display: flex; align-items: center; gap: 20px;
+    padding: 0;
+  }
+  .titulo { flex: 1; }
+  h1 { font-size: 3.6rem; }
+  .titulo p { font-size: 1.3rem; }
+
+
+  .calendario { padding: 16px; display: flex; flex-direction: column; }
+  .mes h2 { font-size: 2rem; }
+  .dias { flex: 1; grid-auto-rows: minmax(58px, 1fr); }
+  .dia { font-size: 1.35rem; }
+  .panel ul { max-height: 170px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mensaje { animation: entrar .25s ease-out; }
+  @keyframes entrar { from { opacity: 0; transform: translateY(-10px); } }
+}
+
+/* Teléfonos muy pequeños: fecha y hora una debajo de la otra */
+@media (max-width: 380px) {
+  .fila { grid-template-columns: 1fr; }
+}

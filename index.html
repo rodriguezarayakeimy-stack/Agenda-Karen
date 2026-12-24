@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mi Agenda</title>
+  <meta name="description" content="Agenda personal con pendientes, notas y recordatorios">
+  <meta name="theme-color" content="#fefdec">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Mi Agenda">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icono-192.png">
+  <link rel="apple-touch-icon" href="icono-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Itim&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+<!-- Dibujos que se reutilizan en la página -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="check" viewBox="0 0 32 32">
+    <g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M27 13a12 12 0 1 1-5-7"/><path d="m10 15 6 6L28 7"/></g>
+  </symbol>
+  <symbol id="nota" viewBox="0 0 32 32">
+    <g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M25 18v10H5V4h17"/><path d="M10 11h8M10 17h5M10 23h9"/><path d="m18 18 1-4 9-9 3 3-9 9Z"/></g>
+  </symbol>
+  <symbol id="campana" viewBox="0 0 32 32">
+    <g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3v2M5 24c3-3 3-6 3-11a8 8 0 0 1 16 0c0 5 0 8 3 11Z"/><path d="M13 28h6"/></g>
+  </symbol>
+
+</svg>
+
+<main class="agenda">
+  <header class="portada">
+    <div class="titulo">
+      <h1>Mi Agenda</h1>
+      <p>Organiza • Planifica • Cumple</p>
+    </div>
+  </header>
+
+  <section class="calendario" aria-label="Calendario">
+    <div class="mes">
+      <button id="mesAnterior" class="flecha" aria-label="Mes anterior">‹</button>
+      <h2 id="nombreMes" aria-live="polite"></h2>
+      <button id="mesSiguiente" class="flecha" aria-label="Mes siguiente">›</button>
+    </div>
+    <div class="semana" aria-hidden="true"><span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
+    <div id="dias" class="dias"></div>
+    <div class="pie-calendario">
+      <span id="filtroTexto">Mostrando todo</span>
+      <button id="verTodo" class="enlace" hidden>Ver todo</button>
+      <button id="irHoy" class="enlace">Hoy</button>
+    </div>
+  </section>
+
+  <section class="paneles">
+    <div id="avisoPermiso" class="aviso" hidden>
+      <span id="avisoTexto"></span>
+      <button id="activar" class="boton">Activar</button>
+    </div>
+    <article class="panel" data-tipo="pendiente">
+      <h2><svg class="ico-panel" aria-hidden="true"><use href="#check"/></svg> Pendientes</h2>
+      <form class="rapido"><input maxlength="120" placeholder="Escribe tus pendientes..." aria-label="Nuevo pendiente"><button class="mas" aria-label="Agregar pendiente">+</button></form>
+      <ul></ul>
+    </article>
+    <article class="panel" data-tipo="nota">
+      <h2><svg class="ico-panel" aria-hidden="true"><use href="#nota"/></svg> Notas importantes</h2>
+      <form class="rapido"><input maxlength="120" placeholder="Añade tus notas..." aria-label="Nueva nota"><button class="mas" aria-label="Agregar nota">+</button></form>
+      <ul></ul>
+    </article>
+    <article class="panel" data-tipo="recordatorio">
+      <h2><svg class="ico-panel" aria-hidden="true"><use href="#campana"/></svg> Recordatorios</h2>
+      <form class="rapido"><input maxlength="120" placeholder="¿Qué no debes olvidar?" aria-label="Nuevo recordatorio"><button class="mas" aria-label="Agregar recordatorio">+</button></form>
+      <ul></ul>
+    </article>
+  </section>
+
+</main>
+
+<!-- Ventana para crear y editar -->
+<dialog id="ventana" aria-labelledby="ventanaTitulo">
+  <form id="formulario">
+    <h2 id="ventanaTitulo"></h2>
+    <label>¿Qué es?<input id="fTexto" required maxlength="120"></label>
+    <label>Detalles (opcional)<textarea id="fDetalle" rows="2" maxlength="500"></textarea></label>
+    <div class="fila">
+      <label>Fecha<input id="fFecha" type="date" required></label>
+      <label>Hora<input id="fHora" type="time" required></label>
+    </div>
+    <label>Notificación
+      <select id="fAviso">
+        <option value="0">A la hora exacta</option>
+        <option value="10">10 minutos antes</option>
+        <option value="60">1 hora antes</option>
+        <option value="1440">1 día antes</option>
+        <option value="no">Sin notificación</option>
+      </select>
+    </label>
+    <div class="acciones">
+      <button type="button" id="eliminar" class="boton peligro">Eliminar</button>
+      <button type="button" id="alCalendario" class="boton claro">Pasar al calendario</button>
+      <span class="espacio"></span>
+      <button type="button" id="cancelar" class="boton claro">Cancelar</button>
+      <button class="boton">Guardar</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="mensajes" class="mensajes" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>
